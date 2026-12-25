@@ -1,0 +1,18 @@
+.build*/
+.swiftpm/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+HANDOFF.md
+GYM-PLAN.md
+WATCH-PLAN.md
+DEMOS.md
+PLAN.md
+Your data/
+*.gpx
+*.fit
+*.zip
+*.mp4
+*.mov

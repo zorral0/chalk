@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleDisplayName</key><string>Chalk</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key><string>Runs and exports</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
+			<key>LSHandlerRank</key><string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array><string>com.topografix.gpx</string><string>local.chalk.tcx</string><string>local.chalk.fit</string><string>public.zip-archive</string></array>
+		</dict>
+	</array>
+	<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleName</key><string>Chalk</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array><dict><key>CFBundleURLName</key><string>local.chalk.phone</string><key>CFBundleURLSchemes</key><array><string>chalk</string></array></dict></array>
+	<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key><false/>
+	<key>LSRequiresIPhoneOS</key><true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key><false/>
+	<key>NSBluetoothAlwaysUsageDescription</key><string>Chalk connects to your heart rate strap while you run or lift.</string>
+	<key>NSHealthShareUsageDescription</key><string>Chalk reads your past runs, gym sessions and heart rate to work out your training. It all stays on this phone.</string>
+	<key>NSHealthUpdateUsageDescription</key><string>Chalk saves each run and gym session as a workout, with its route and heart rate.</string>
+	<key>NSLocationWhenInUseUsageDescription</key><string>Chalk records how far and how fast you run. Your routes stay on this phone.</string>
+	<key>NSMotionUsageDescription</key><string>The pressure sensor measures how much you climb more accurately than GPS, and your steps measure distance on a treadmill.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key><string>Chalk saves the picture of your run to Photos.</string>
+	<key>NSSupportsLiveActivities</key><true/>
+	<key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
+	<key>UIBackgroundModes</key><array><string>location</string><string>bluetooth-central</string><string>audio</string></array>
+	<key>UILaunchScreen</key><dict><key>UIColorName</key><string>Page</string></dict>
+	<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict><key>UTTypeConformsTo</key><array><string>public.xml</string></array><key>UTTypeDescription</key><string>GPX</string><key>UTTypeIdentifier</key><string>com.topografix.gpx</string><key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>gpx</string></array></dict></dict>
+		<dict><key>UTTypeConformsTo</key><array><string>public.xml</string></array><key>UTTypeDescription</key><string>TCX</string><key>UTTypeIdentifier</key><string>local.chalk.tcx</string><key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>tcx</string></array></dict></dict>
+		<dict><key>UTTypeConformsTo</key><array><string>public.data</string></array><key>UTTypeDescription</key><string>FIT</string><key>UTTypeIdentifier</key><string>local.chalk.fit</string><key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>fit</string></array></dict></dict>
+	</array>
+</dict>
+</plist>
