@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="docs/icon.png" alt="Chalk App Icon" width="52" align="left" style="margin-right:12px;">
+</p>
+
 # Chalk
 
 **Zero-server, local-first native iOS, watchOS, and macOS-testable Swift running & strength-training tracker** backed by a pure UI-free core (`ChalkCore`) and published sports-science models.
