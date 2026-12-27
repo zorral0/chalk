@@ -7,26 +7,25 @@
 ![Tests](https://img.shields.io/badge/Swift%20Testing-213%20tests-34C759)
 ![Codebase](https://img.shields.io/badge/Swift-24.8K%20LOC-0A84FF)
 
-### Full 1080p Walkthrough Video
+![Chalk overview](docs/hero.png)
+
+### Walkthrough Video
 
 https://github.com/zorral0/chalk/releases/download/v1.0/Chalk_Demo.mp4
 
-*(Direct download: [Chalk_Demo.mp4 · 1080p](https://github.com/zorral0/chalk/releases/tag/v1.0) — rendered natively from Chalk's real SwiftUI watchOS & vector drawing targets.)*
+*(Direct download: [Chalk_Demo.mp4 · 1080p](https://github.com/zorral0/chalk/releases/tag/v1.0), recorded directly from the live iOS app.)*
 
 ---
 
-## Real Native SwiftUI Renders (watchOS & 188 Procedural Exercises)
+## Screenshots
 
-### Configurable Live Run Metrics & Real-Time Analytics
-![Chalk watchOS Live Metrics](docs/01_watch_metrics.png)
-![Chalk watchOS Analytics Pages](docs/02_watch_analytics.png)
+| Run Map & Splits | Training Load & Fitness | Strength Floor & PRs | Muscle Tracking |
+| :---: | :---: | :---: | :---: |
+| ![Run map and splits](docs/01_run_map.png) | ![Training load and fitness](docs/02_training_load.png) | ![Strength floor and PRs](docs/03_gym_lifting.png) | ![Muscle recovery map](docs/04_muscle_map.png) |
 
-### Strength Training (Drops, RIR, Rest Timers) & Standalone Watch App
-![Chalk watchOS Strength Tracking](docs/03_watch_strength.png)
-![Chalk Standalone watchOS Lists](docs/04_watch_standalone.png)
+### Apple Watch Companion
 
-### 188 Built-In Procedural Exercise Illustrations (Generated in Pure Swift)
-![Chalk 188 Procedural Exercises](docs/05_188_exercises.png)
+![Chalk Apple Watch companion](docs/05_watch_companion.png)
 
 ---
 
@@ -43,7 +42,7 @@ https://github.com/zorral0/chalk/releases/download/v1.0/Chalk_Demo.mp4
 - **`Stretch` / `Follower`**: Sub-sample linear interpolation at live segment start/end gates running identically on Apple Watch and iPhone.
 
 ### 3. Resilient WatchConnectivity Sync & Watchdog Fix
-- **`PhoneLink` / `WatchInbox`**: At-least-once delivery with persistent retry, ID deduplication (up to 1,000 IDs), optimistic local merging, and **LZFSE-compressed PropertyList** payloads — zero backend server required.
+- **`PhoneLink` / `WatchInbox`**: At-least-once delivery with persistent retry, ID deduplication (up to 1,000 IDs), optimistic local merging, and **LZFSE-compressed PropertyList** payloads with zero backend server required.
 - **Post-reboot watchOS watchdog fix**: Moved `CLLocationManager` / `CMPedometer` IPC authorization checks off `@MainActor` onto a background queue via `withCheckedContinuation` with caching (`Aside.swift`), eliminating 10-second main-thread watchdog kills after Watch reboot.
 - **`tools/draw-watch` & `tools/draw-moves`**: Native macOS Swift harnesses reusing 19 watch/shared files to render and verify all screens and all 188 procedural figures without booting the watchOS simulator.
 
