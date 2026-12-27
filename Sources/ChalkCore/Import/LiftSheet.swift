@@ -137,8 +137,18 @@ public enum LiftSheet {
             for b in s.blocks {
                 for (i, l) in b.lifts.enumerated() where l.done != nil {
                     let kind = switch l.kind { case .warmUp: "warm-up"; case .working: "set"; case .failed: "failure"; case .drop: "drop" }
-                    out.append([q(s.name), f.string(from: s.start), s.end.map(f.string) ?? "", q(b.exercise.name), "\(i + 1)", kind, n(l.kilograms), n(l.kilograms * GymPlace.pounds), l.seconds == nil && l.meters == nil ? "\(l.reps)" : "0",
-                                l.seconds.map(n) ?? "", l.meters.map(n) ?? "", l.left.map(String.init) ?? "", b.group.map(String.init) ?? "", i == 0 ? q(b.note) : "", q(s.note)].joined(separator: ","))
+                    let end = s.end.map(f.string) ?? ""
+                    let reps = l.seconds == nil && l.meters == nil ? "\(l.reps)" : "0"
+                    let seconds = l.seconds.map(n) ?? ""
+                    let meters = l.meters.map(n) ?? ""
+                    let left = l.left.map(String.init) ?? ""
+                    let group = b.group.map(String.init) ?? ""
+                    let blockNote = i == 0 ? q(b.note) : ""
+                    let cols: [String] = [
+                        q(s.name), f.string(from: s.start), end, q(b.exercise.name), "\(i + 1)", kind,
+                        n(l.kilograms), n(l.kilograms * GymPlace.pounds), reps, seconds, meters, left, group, blockNote, q(s.note),
+                    ]
+                    out.append(cols.joined(separator: ","))
                 }
             }
         }
