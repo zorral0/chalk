@@ -88,8 +88,8 @@ struct MapCanvas: UIViewRepresentable {
         if k.photo != photo { k.photo = photo; map.preferredConfiguration = look }
         if map.showsUserLocation != you { map.showsUserLocation = you }
         k.draw(lines, web, bright: photo || scheme == .dark, on: map)
-        k.mark(dot, ends, on: map)
         if k.flight !== flight { k.flight?.map = nil; k.flight = flight; flight?.map = map; flight?.keeper = k }
+        k.mark(dot, ends, on: map)
         k.frame(fit, frame, recenter: hand.recenter, inset: inset, on: map)
     }
 
@@ -165,7 +165,7 @@ struct MapCanvas: UIViewRepresentable {
         // MARK: Marks
 
         func mark(_ at: Place?, _ ends: [Place], on map: MKMapView) {
-            set(dot, at, on: map)
+            if flight == nil { set(dot, at, on: map) }
             set(start, ends.first, on: map)
             set(finish, ends.count > 1 && ends[0].meters(to: ends[ends.count - 1]) > 40 ? ends.last : nil, on: map)
         }
