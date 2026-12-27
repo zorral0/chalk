@@ -1,4 +1,4 @@
-<h1><img src="docs/icon.png" alt="Chalk icon" width="40" valign="middle" /> &nbsp;Chalk</h1>
+<h1><img src="docs/icon.png?v=2" alt="Chalk icon" width="40" valign="middle" /> &nbsp;Chalk</h1>
 
 A local-first running and strength tracker for iPhone and Apple Watch, written in Swift with no backend server. All import, analytics, and training-load logic lives in a UI-free core package (`ChalkCore`).
 
