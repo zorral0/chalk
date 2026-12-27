@@ -1,75 +1,64 @@
-<h1><img src="docs/icon.png" alt="Chalk App Icon" width="40" valign="middle" /> &nbsp;Chalk</h1>
+<h1><img src="docs/icon.png" alt="Chalk icon" width="40" valign="middle" /> &nbsp;Chalk</h1>
 
-**Zero-server, local-first native iOS, watchOS, and macOS-testable Swift running & strength-training tracker** backed by a pure UI-free core (`ChalkCore`) and published sports-science models.
-
-![Swift 6](https://img.shields.io/badge/Swift-6.0-orange?logo=swift&logoColor=white)
-![Platforms](https://img.shields.io/badge/Platforms-iOS%2018%2B%20%7C%20watchOS%2011%2B%20%7C%20macOS%2015%2B-6B46C1)
-![Tests](https://img.shields.io/badge/Swift%20Testing-213%20tests-34C759)
-![Codebase](https://img.shields.io/badge/Swift-24.8K%20LOC-0A84FF)
+A local-first running and strength tracker for iPhone and Apple Watch, written in Swift with no backend server. All import, analytics, and training-load logic lives in a UI-free core package (`ChalkCore`).
 
 ![Chalk overview](docs/hero.png)
 
-### Walkthrough Video
-
-https://github.com/zorral0/chalk/releases/download/v1.0/Chalk_Demo.mp4
-
-*(Direct download: [Chalk_Demo.mp4 · 1080p](https://github.com/zorral0/chalk/releases/tag/v1.0), recorded directly from the live iOS app.)*
-
----
-
-## Screenshots
+[Watch the walkthrough video (1080p)](https://github.com/zorral0/chalk/releases/tag/v1.0), recorded from the live iOS app.
 
 | Run Map & Splits | Training Load & Fitness | Strength Floor & PRs | Muscle Tracking |
 | :---: | :---: | :---: | :---: |
 | ![Run map and splits](docs/01_run_map.png) | ![Training load and fitness](docs/02_training_load.png) | ![Strength floor and PRs](docs/03_gym_lifting.png) | ![Muscle recovery map](docs/04_muscle_map.png) |
 
-### Apple Watch Companion
+### Apple Watch companion
 
 ![Chalk Apple Watch companion](docs/05_watch_companion.png)
 
----
+## How it works
 
-## Key Engineering Highlights
+**Streaming imports.** `Zip.swift` is a `pread`-backed Zip64 reader/writer with path-traversal and symlink checks, CRC/size validation, and streaming zlib decompression. `AppleExport.swift` scans multi-hundred-MB Apple Health XML exports line by line using `memchr`/`memcmp`/`memmem` so the whole file never sits in iOS memory. `FIT.swift` decodes binary FIT files directly, handling dynamic definition messages, compressed timestamps, CRC-16 checks, multi-session splits, and strength set categories.
 
-### 1. Zero-Copy Streaming Import Engine (Zip64, XML, FIT, gzip)
-- **`Zip.swift`**: Custom `pread`-backed Zip64 reader/writer with path-traversal/symlink sanitization, CRC/size enforcement, and streaming zlib decompression.
-- **`AppleExport.swift`**: Byte-level line cutter (`memchr` / `memcmp` / `memmem`) streaming multi-hundred-MB Apple Health XML exports line-by-line without buffering the entire file in iOS RAM.
-- **`FIT.swift`**: Standalone binary FIT decoder (dynamic definition messages, compressed timestamps, Garmin CRC-16, multi-session splitting, strength set category mapping).
+**Running and strength models.** `ChalkCore` implements Minetti (2002) grade-adjusted pace with barometric trust scaling, Banister TRIMP and Foster (2001) session-RPE, CTL/ATL/TSB training load, Daniels-Gilbert (1979) VO2 and race predictions, and Brzycki/Epley rep projections. `Beat.trusted` filters early-run cadence-lock heart-rate spikes, `Track.swift` drops >35 m accuracy noise and >12.5 m/s jumps while bridging tunnel gaps, and `Stretch`/`Follower` interpolate live segment gates the same way on Watch and iPhone.
 
-### 2. Hardened GPS/HR Analytics & Published Sports-Science Models
-- Implements **Minetti (2002)** grade-adjusted pace with barometric trust scaling, **Banister TRIMP** & **Foster (2001)** session-RPE, **CTL/ATL/TSB** training load, **Daniels-Gilbert (1979)** VO₂ & race predictions, and **Brzycki/Epley** rep-projection strength progression.
-- **`Beat.trusted`**: Rejects early-run cadence-lock heart-rate spikes; **`Track.swift`** filters >35 m accuracy noise and >12.5 m/s jumps, bridging tunnel gaps cleanly.
-- **`Stretch` / `Follower`**: Sub-sample linear interpolation at live segment start/end gates running identically on Apple Watch and iPhone.
+**Watch sync and reliability.** `PhoneLink` and `WatchInbox` send LZFSE-compressed property lists over WatchConnectivity with persistent retry, ID deduplication (up to 1,000 IDs), and local merging. On watchOS, moving `CLLocationManager` and `CMPedometer` authorization checks off `@MainActor` onto a background queue (`Aside.swift`) stopped 10-second watchdog kills after Watch reboots.
 
-### 3. Resilient WatchConnectivity Sync & Watchdog Fix
-- **`PhoneLink` / `WatchInbox`**: At-least-once delivery with persistent retry, ID deduplication (up to 1,000 IDs), optimistic local merging, and **LZFSE-compressed PropertyList** payloads with zero backend server required.
-- **Post-reboot watchOS watchdog fix**: Moved `CLLocationManager` / `CMPedometer` IPC authorization checks off `@MainActor` onto a background queue via `withCheckedContinuation` with caching (`Aside.swift`), eliminating 10-second main-thread watchdog kills after Watch reboot.
-- **`tools/draw-watch` & `tools/draw-moves`**: Native macOS Swift harnesses reusing 19 watch/shared files to render and verify all screens and all 188 procedural figures without booting the watchOS simulator.
+**macOS drawing harnesses.** `tools/draw-watch` and `tools/draw-moves` reuse 19 watch and shared Swift files to render watch screens and the 188 procedural exercise drawings directly on macOS without booting the watchOS simulator.
 
----
-
-## Architecture
+## Project structure
 
 ```
-Sources/ChalkCore/  # Pure UI-free core: Zip64/XML/FIT import, Track, Hill, Load, Trend, Race, Gym, Planner (213 @Test specs)
+Sources/ChalkCore/  # UI-free core: Zip64/XML/FIT import, Track, Hill, Load, Trend, Race, Gym, Planner
 App/                # iPhone SwiftUI views, MapCanvas heatmap & 3D flyover, GymFloor
 iOS/
 ├── Watch/          # Standalone Apple Watch app (watchOS 11+)
-├── Shared/         # Phone/Watch shared models & LZFSE WatchConnectivity protocol
+├── Shared/         # Shared models and LZFSE WatchConnectivity protocol
 └── Widgets/        # Live Activities
-Tests/              # 9 Swift Testing suites (213 @Test declarations)
+Tests/
+└── ChalkCoreTests/ # 213 Swift Testing tests across 35 suites
 tools/              # draw-watch, draw-moves, build/install helpers
 ```
 
-## Build & Test
+## Running tests
 
 ```bash
-# Run the ChalkCore Swift Testing suite on macOS
-swift test
+./test.sh
+```
 
-# Render all watchOS screens & exercise illustrations on macOS
+`./test.sh` runs the `ChalkCore` test suite on macOS (213 tests across 35 suites, verified with Xcode's Swift 6 toolchain).
+
+To render the watchOS screens and exercise illustrations without the simulator:
+
+```bash
 tools/draw-watch.sh ./out 46 all
 tools/draw-moves.sh ./out icons
 ```
 
-> **Privacy Note:** Personal Apple Health exports, GPX tracks, and local workout data are strictly excluded from this public repository. Independent personal fitness project with no affiliation to any commercial fitness app.
+## Known limitations
+
+- No cloud account, server sync, or social feed; everything stays on-device and in local Watch transfers.
+- Third-party FIT files vary across watch vendors, and only tested dialects are covered by fixtures.
+- Live HealthKit workouts on the Watch companion require watchOS hardware or the watchOS simulator.
+
+## Privacy
+
+Personal Apple Health exports, GPX tracks, and local workout logs are excluded from this repository. Personal project with no affiliation to any commercial fitness app.
