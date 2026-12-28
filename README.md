@@ -4,7 +4,7 @@ A local-first running and strength tracker for iPhone and Apple Watch, written i
 
 ![Chalk overview](docs/hero.png)
 
-[Watch the walkthrough video (1080p)](https://github.com/zorral0/chalk/releases/tag/v1.0), recorded from the live iOS app.
+[Watch the 4K demo video (26s)](https://github.com/zorral0/chalk/releases/tag/v1.0), recorded from the live iOS app.
 
 | Run Map & Splits | Training Load & Fitness | Strength Floor & PRs | Muscle Tracking |
 | :---: | :---: | :---: | :---: |
