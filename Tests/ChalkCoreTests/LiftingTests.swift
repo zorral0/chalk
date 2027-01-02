@@ -148,7 +148,8 @@ private let kilos = GymPlace(isMetric: true), pounds = GymPlace(isMetric: false)
 
     @Test func dropsAreNotSets() {
         let b = Block(exercise: bench, lifts: [set(80, 8), set(64, 8, .drop), set(80, 6, .failed)])
-        #expect(b.sets == 2 && b.volume == 80 * 8 + 64 * 8 + 80 * 6)
+        let expectedVolume: Double = 80 * 8 + 64 * 8 + 80 * 6
+        #expect(b.sets == 2 && b.volume == expectedVolume)
     }
 }
 

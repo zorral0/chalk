@@ -26,8 +26,11 @@ import Testing
         #expect(o.weeks.count == 4 && o.weeks.map(\.runs) == [2, 1, 0, 0] && o.weeks.map(\.lifts) == [1, 0, 1, 0])
         #expect(o.weeks[0].distance == 10000 && o.weeks[0].sets == 3 && o.weeks[0].days[1] > 0 && o.weeks[0].days[3] == 0)
         #expect(o.standings.count == 23)
-        #expect(abs(o.weeks.map(\.load).reduce(0, +) - o.standings.map(\.load).reduce(0, +)) < 1e-6)
-        #expect(abs(o.scores.values.map(\.load).reduce(0, +) - o.standings.map(\.load).reduce(0, +)) < 1e-6)
+        let weekLoad = o.weeks.map(\.load).reduce(0.0, +)
+        let scoreLoad = o.scores.values.map(\.load).reduce(0.0, +)
+        let standingLoad = o.standings.map(\.load).reduce(0.0, +)
+        #expect(abs(weekLoad - standingLoad) < 1e-6)
+        #expect(abs(scoreLoad - standingLoad) < 1e-6)
     }
 
     @Test func liftingIsPartOfFitness() throws {
