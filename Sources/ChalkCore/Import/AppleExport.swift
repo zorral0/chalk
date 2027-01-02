@@ -140,9 +140,11 @@ struct AppleExport: Sendable {
             out.about.laps = out.about.laps.filter { $0 < out.end - 2 }
         }
 
+        private static let units: [String: Double] = ["km": 1000, "m": 1, "cm": 0.01, "mi": 1609.344, "ft": 0.3048, "yd": 0.9144, "min": 60, "s": 1, "hr": 3600]
+
         /// In meters or seconds, whatever it was written in.
         private func number(_ text: String?, _ unit: String?) -> Double? {
-            guard let x = text.flatMap(Double.init), x.isFinite, let k = ["km": 1000, "m": 1, "cm": 0.01, "mi": 1609.344, "ft": 0.3048, "yd": 0.9144, "min": 60, "s": 1, "hr": 3600][unit ?? ""] else { return nil }
+            guard let x = text.flatMap(Double.init), x.isFinite, let k = Self.units[unit ?? ""] else { return nil }
             return x * k
         }
     }
